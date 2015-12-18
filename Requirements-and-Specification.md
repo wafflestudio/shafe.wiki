@@ -12,7 +12,8 @@
 
 
 # UI 스케치
-
+![Main UI](http://img.ctrlv.in/img/15/12/18/5674479aadabb.png)
+![Concept](http://img.ctrlv.in/img/15/12/18/567447c4e22cc.png)
 
 # 유저 스토리
 ## 기능
