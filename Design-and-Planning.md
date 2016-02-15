@@ -22,6 +22,15 @@
 
 ### 최근 검색한 기록
 ## API
+* API.txt에 있는 post /cafes
+* API.txt에 있는 get /cafes
+* API.txt에 있는 get /cafes/id
+* post /cafes/id : 특정 id의 카페에 대한 '기본정보' update
+* post /cafes/id/eval : 특정 id의 카페에 대한 하나의 평가를 post. 만약 이미 있는 평가라면 평가를 수정해서 update
+* get /cafes/id/comment : 특정 id의 카페의 댓글 받아오기 (변수로 갯수 정해짐)
+* post /cafes/id/comment : 특정 id의 카페에 댓글 하나 올리기
+* del /cafes/id/comment : 댓글 삭제
+
 
 # 서버
 ## 모델
