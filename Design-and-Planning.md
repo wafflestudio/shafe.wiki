@@ -34,6 +34,39 @@
 
 # 서버
 ## 모델
+영어 이름 편하라고 적어두는데, 바꾼다면 바꾼 것을 반영해주세요
+### 카페 (cafes)
+* 지도가 제공하는 변수
+  * 아이디(레코드 아이디가 아닌 api가 주는 아이디, 어차피 그 쪽이 주는 pk이니 우리도 이걸 pk로 하자) (integer, 커버 안 되면 string)
+  * 이름 (string)
+  * 주소 (string)
+  * 위도 (float)
+  * 경도 (float)
+  * 전화번호 (string)
+* 우리가 평가하는데 쓰일 것들
+  * americano (아메리카노 가격, integer)
+  * concent (콘센트 점수, integer, scale 1-5)
+  * has_room (방이 있는지, boolean)
+  * has_private (개인석 여부, boolean)
+  * seat_type (좌식, 입식, 둘 다, int, choice type 같은 것 찾아보기)
+  * is_multi_stage (복층 여부, boolean)
+  * has_smoking_room (흡연실이 있는지, boolean)
+  * asdf (식사 대용 음식 여부 ,boolean)
+
+### 평가 (evaluations)
+* 평가 정보
+  * cafe_id (카페 고유 아이디, api가 주는 아이디) (integer, foreign key (cafes))
+  * 언제 했는지 (datetime)
+  * device_id (누가 했는지 기기 아이디를 보낼 예정, 또 하면 차단 등)
+  * kind (분야, (가격, 맛, 종류, 와이파이, 책상크기, 소음, 카페 내부 크기, 인테리어, 서비스, 조명밝기), integer, choice type 찾아보기)
+  * score (1-5)
+
+### 댓글 (comments)
+* 댓글 정보
+  * cafe_id (integer, foreign key (cafes))
+  * 언제 했는지 (datetime)
+  * device_id
+  * content (내용, text)
 
 ## 컨트롤러
 
