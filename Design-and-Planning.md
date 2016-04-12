@@ -22,15 +22,66 @@
 
 ### 최근 검색한 기록
 ## API
-* API.txt에 있는 post /cafes
-* API.txt에 있는 get /cafes
-* API.txt에 있는 get /cafes/id
-* post /cafes/id : 특정 id의 카페에 대한 '기본정보' update
+### post /cafes
+카페들의 정보를 받아와서 새로 들어온 카페는 저장하고 이미 있는 카페들의 정보를 제공
+#### parameter (json )
+    cafes: [ 
+      { 
+        id: , name: , address: , latitude: , 
+        longitude: , phone: , homepage: , imageUrl: , 
+        // 이상 지도 API 제공 항목
+      }, 
+      {...}, 
+    ]
+
+#### return (json)
+    cafes: [
+      {
+        id: , name:, address: , latitude: ,
+        longitude: , phone: , homepage: , imageUrl: ,
+        // 이상 지도 API 제공 항목
+        americano: , concent: , has_room: , has_private: , 
+        seat_type: , is_multi_stage: , has_smoking_room: ,
+        // 기본 정보
+      },
+    ]
+
+### get /cafes
+카페들의 정보를 받아옴
+#### parameter
+latitude, longitude, radius
+#### return (json)
+위와 동일 (추가로 얼마나 떨어져있는지 정도)
+
+
+### get /cafes/:id
+해당하는 아이디의 카페의 정보를 얻어옴
+#### parameter
+(없음)
+#### return (json)
+    cafe: {
+      id: , name:, address: , latitude: ,
+      longitude: , phone: , homepage: , imageUrl: ,
+      // 이상 지도 API 제공 항목
+      americano: , concent: , has_room: , has_private: , 
+      seat_type: , is_multi_stage: , has_smoking_room: ,
+      // 기본 정보
+    }
+
+### patch /cafes/:id
+이 카페의 기본 정보(위에서 언급된) 수정
+#### parameter
+americano, concent, has_room, has_private, seat_type, is_multi_stage, has_smoking_room
+// 있을 수도 없을 수도 있다 (있는 경우만 패치함)
+#### return
+성공 여부 (뭘 해야할 지 모름 솔직히)
+    true
+    false
+
 * post /cafes/id/eval : 특정 id의 카페에 대한 하나의 평가를 post. 만약 이미 있는 평가라면 평가를 수정해서 update
 * get /cafes/id/comment : 특정 id의 카페의 댓글 받아오기 (변수로 갯수 정해짐)
 * post /cafes/id/comment : 특정 id의 카페에 댓글 하나 올리기
 * del /cafes/id/comment : 댓글 삭제
-
 
 # 서버
 ## 모델
